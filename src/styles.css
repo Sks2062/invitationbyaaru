@@ -1,0 +1,338 @@
+:root {
+  --velvet: #43060f;
+  --cream: #fdf0d8;
+  --glow: #ffd873;
+  --gold: #e0b45a;
+  --ink: #fdf0d8;
+  color-scheme: dark;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  font-size: 17px;
+  color: var(--ink);
+  background: var(--velvet);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { overflow: hidden; background: var(--velvet); }
+
+.app { position: fixed; inset: 0; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Opening animation */
+.intro { position: absolute; inset: 0; overflow: hidden; }
+.stage { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage--garden { will-change: transform; }
+
+.greeting {
+  position: absolute;
+  top: max(9vh, 72px);
+  left: 16px;
+  right: 16px;
+  text-align: center;
+  font-family: 'Petit Formal Script', cursive;
+  font-size: clamp(1.4rem, min(6.4vw, 6vh), 2.8rem);
+  color: #ffe3a0;
+  text-shadow: 0 1px 3px #25030a, 0 0 12px #25030a, 0 0 24px #25030a;
+  pointer-events: none;
+}
+
+.greeting { animation: write 1.5s 0.15s cubic-bezier(0.4, 0.1, 0.3, 1) both; }
+
+@keyframes write {
+  from { clip-path: inset(-20% 100% -20% 0); }
+  to { clip-path: inset(-20% -5% -20% 0); }
+}
+
+.greeting span {
+  display: block;
+  margin-top: 0.35em;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: max(0.5em, 1rem);
+  color: var(--ink);
+}
+
+button {
+  font: inherit;
+  color: var(--ink);
+  background: rgb(67 6 15 / 0.85);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 8px 20px;
+  cursor: pointer;
+}
+
+button:hover { background: #7a1220; }
+button:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
+
+.skip {
+  position: absolute;
+  top: calc(14px + env(safe-area-inset-top));
+  right: calc(14px + env(safe-area-inset-right));
+  z-index: 3;
+}
+
+/* Soft white glow between the run and the card */
+.flash {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 66%, #fffdf2 0%, #ffefc4 55%, #f6cf7c 100%);
+  animation: flash 1.55s both;
+}
+
+@keyframes flash {
+  0% { opacity: 0; animation-timing-function: ease-in; }
+  31% { opacity: 1; }
+  43% { opacity: 1; animation-timing-function: ease-out; }
+  100% { opacity: 0; }
+}
+
+/* Invitation card */
+.reveal {
+  --card-w: min(94vw, calc((100svh - 92px) * 0.714), 560px);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: max(10px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  background:
+    radial-gradient(ellipse at 50% 45%, #6e0f1c 0%, transparent 70%),
+    #25030a;
+}
+
+.card {
+  flex: none;
+  width: var(--card-w);
+  height: calc(var(--card-w) / 0.714);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.55), 0 0 40px rgb(224 180 90 / 0.14);
+  outline: none;
+}
+
+.art { display: block; width: 100%; height: 100%; overflow: hidden; font-variant-numeric: lining-nums; }
+
+.art text { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; fill: var(--cream); }
+.art .art-blessing { font-family: 'Tiro Devanagari Hindi', serif; font-weight: 400; font-size: 52px; fill: #f6dc9a; }
+.art .art-intro { font-style: italic; font-size: 40px; }
+.art .art-name { font-family: 'Petit Formal Script', cursive; font-weight: 400; fill: #f6dc9a; }
+.art .art-strong { font-weight: 700; font-size: 55px; fill: #f6dc9a; }
+.art .art-small { font-size: 39px; }
+.art--phone .art-blessing { font-size: 68px; }
+.art--phone .art-intro { font-size: 48px; }
+.art--phone .art-strong { font-size: 66px; }
+.art--phone .art-small { font-size: 49px; }
+
+.actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+.button--map {
+  color: #3d0710;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  background: linear-gradient(135deg, #fbe9b4, #e0ac4c);
+  border: 1px solid #fbe9b4;
+  border-radius: 999px;
+  padding: 8px 22px;
+}
+
+.button--map svg { width: 19px; height: 19px; fill: currentColor; }
+.button--map:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
+
+/* Slowly turning mandalas */
+.art-mandala { animation: turn 120s linear infinite; }
+.art-mandala--1 { animation-direction: reverse; }
+
+@keyframes turn { to { rotate: 360deg; } }
+
+/* After the glow: card settles, ornaments arrive, then each line appears */
+.reveal--animate .card { animation: settle 1.4s 0.1s cubic-bezier(0.2, 0.9, 0.25, 1.15) both; }
+.reveal--animate .art-mandala { animation: unfurl 1.8s 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both, turn 120s 2.2s linear infinite; }
+.reveal--animate .art-mandala--1 { animation-direction: normal, reverse; }
+.reveal--animate .art-frame { animation: frame 1.5s 0.5s ease-out both; }
+.reveal--animate .art-corners { animation: fade 1.2s 1s ease-out both; }
+.reveal--animate .art-line { animation: arrive 0.9s ease-out both; }
+.reveal--animate .art-name { animation: write 1.1s ease-in-out both; }
+.reveal--animate .actions { animation: arrive 0.9s 1.2s ease-out both; }
+
+@keyframes unfurl {
+  from { scale: 0; rotate: -120deg; }
+  to { scale: 1; rotate: 0deg; }
+}
+
+@keyframes fade { from { opacity: 0; } }
+
+@keyframes frame {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes settle {
+  from { opacity: 0; transform: translateY(26px) scale(0.88); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes arrive {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+.shower { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+
+.shower i {
+  position: absolute;
+  top: -20px;
+  width: 13px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff9a1f;
+  opacity: 0;
+  animation: fall linear both;
+}
+
+.shower i:nth-child(3n) { background: #ffd257; }
+.shower i:nth-child(3n + 1) { background: #e0303c; width: 10px; height: 7px; }
+
+@keyframes fall {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0); }
+  12% { opacity: 0.95; }
+  75% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate(var(--drift), 105vh) rotate(540deg); }
+}
+
+/* Endless bubbles */
+.bubbles { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+
+.bubble {
+  position: absolute;
+  top: 100%;
+  width: var(--size);
+  height: var(--size);
+  animation: rise var(--rise) var(--start) linear infinite;
+}
+
+.bubble i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid rgb(255 226 150 / 0.8);
+  background:
+    radial-gradient(circle at 31% 28%, #fff4cf 0 7%, transparent 15%),
+    radial-gradient(circle, transparent 50%, rgb(255 215 120 / 0.1) 74%, rgb(255 200 90 / 0.28) 100%);
+  box-shadow: inset -3px -4px 8px rgb(255 190 80 / 0.2);
+  animation: sway 3.4s var(--start) ease-in-out infinite alternate;
+}
+
+@keyframes rise {
+  to { transform: translateY(calc(-100vh - 140px)); }
+}
+
+@keyframes sway {
+  from { translate: calc(var(--sway) * -1) 0; scale: 0.94 1.04; }
+  to { translate: var(--sway) 0; scale: 1.04 0.96; }
+}
+
+/* Endless flowers */
+.falling { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+
+.bloom {
+  position: absolute;
+  bottom: 100%;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  animation: drop var(--time) var(--start) linear infinite;
+}
+
+.bloom svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: tumble var(--time) var(--start) ease-in-out infinite;
+}
+
+@keyframes drop {
+  to { transform: translateY(calc(100vh + 120px)); }
+}
+
+@keyframes tumble {
+  25% { translate: var(--drift) 0; }
+  75% { translate: calc(var(--drift) * -1) 0; }
+  to { rotate: var(--turn); }
+}
+
+.reveal ~ .falling .bloom { left: var(--edge); opacity: 0.9; }
+
+/* Fainter bubbles over the card keep every detail readable */
+.reveal ~ .bubbles .bubble { opacity: 0.5; }
+.reveal ~ .bubbles .bubble i { background: none; }
+
+/* Phones held upright: a taller card that fills the screen */
+@media (orientation: portrait) and (max-width: 600px) {
+  .reveal {
+    --card-w: min(calc(100vw - 16px), calc((100svh - 80px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 1.75));
+    gap: 12px;
+  }
+  .card { height: calc(var(--card-w) * 1.75); }
+  .actions { gap: 8px; }
+  .actions .button { padding-inline: 16px; }
+  /* the card is nearly full width, so flowers stay right at the screen edges */
+  .reveal ~ .falling .bloom { width: calc(var(--size) * 0.75); height: calc(var(--size) * 0.75); }
+  .reveal ~ .falling .bloom:nth-child(odd) { left: -4px; }
+  .reveal ~ .falling .bloom:nth-child(even) { left: calc(100% - var(--size) * 0.75 + 4px); }
+  .reveal ~ .falling .bloom svg { --drift: 4px; }
+}
+
+/* Narrow phones: keep both buttons on one row */
+@media (max-width: 360px) {
+  .actions { gap: 6px; flex-wrap: nowrap; }
+  .actions .button { padding-inline: 11px; font-size: 15px; }
+}
+
+/* Short, wide screens such as a phone held sideways */
+@media (orientation: landscape) and (max-height: 540px) {
+  .reveal {
+    --card-w: min(calc(100vw - 180px), calc((100svh - 20px) * 1.7045));
+    flex-direction: row;
+  }
+  .actions { flex-direction: column; }
+  .card { height: calc(var(--card-w) / 1.7045); }
+  .actions .button { width: 148px; padding-inline: 8px; font-size: 16px; }
+  .greeting { top: 10px; right: 170px; left: 170px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
